@@ -8,7 +8,9 @@
     "dev": "vite",
     "build": "vite build --base=./",
     "start": "electron .",
-    "dist:win": "npm run build && electron-builder --win --x64 --publish never"
+    "dist:win": "npm run build && electron-builder --win --x64 --publish never",
+    "build:mobile": "vite build --config vite.mobile.config.cjs && node scripts/prepare-mobile.cjs",
+    "android:sync": "npm run build:mobile && cap sync android"
   },
   "repository": {
     "type": "git",
@@ -23,9 +25,12 @@
   },
   "homepage": "https://github.com/Est-Ori/grand-criminal#readme",
   "dependencies": {
+    "@capacitor/android": "^8.7.2",
+    "@capacitor/core": "^8.7.2",
     "three": "^0.188.0"
   },
   "devDependencies": {
+    "@capacitor/cli": "^8.7.2",
     "electron": "^45.8.2",
     "electron-builder": "^26.18.1",
     "vite": "^8.4.6"
