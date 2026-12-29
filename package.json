@@ -8,7 +8,7 @@
     "dev": "vite",
     "build": "vite build --base=./",
     "start": "electron .",
-    "dist:win": "npm run build && electron-builder --win --x64"
+    "dist:win": "npm run build && electron-builder --win --x64 --publish never"
   },
   "repository": {
     "type": "git",
